@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profit Hunter</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d13;color:#f3f6fb;font-family:Arial,sans-serif;padding:22px}
+header{display:flex;justify-content:space-between;align-items:center;margin:12px 0 28px}
+h1{font-size:25px;margin:0}
+small{color:#8995a5}
+.status{color:#54d69a;font-size:12px}
+.card{background:#151d28;border:1px solid #263344;border-radius:17px;padding:18px;margin:14px 0}
+.label{color:#9aa8b9;font-size:13px}
+.value{font-size:29px;font-weight:bold;margin:8px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid .card{margin:0}
+input{width:100%;padding:14px;border-radius:10px;border:1px solid #34465b;background:#0b111a;color:white;font-size:17px;margin:10px 0}
+button{width:100%;padding:14px;border:0;border-radius:10px;background:#43c98a;color:#07140e;font-size:16px;font-weight:bold}
+hr{border:0;border-top:1px solid #293443;margin:18px 0}
+.row{display:flex;justify-content:space-between;gap:10px;margin:12px 0}
+.muted{color:#9aa8b9}
+footer{text-align:center;color:#778496;font-size:12px;margin:28px 0}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Profit Hunter</h1>
+    <small>VIRTUAL trading dashboard</small>
+  </div>
+  <div class="status">● PAPER MODE</div>
+</header>
+
+<div class="card">
+  <div class="label">PORTFOLIO VALUE</div>
+  <div class="value" id="portfolio">$0.00</div>
+  <div class="muted" id="profit">Enter a market price to begin</div>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <div class="label">VIRTUAL TOKENS</div>
+    <div class="value" id="tokens">80</div>
+  </div>
+  <div class="card">
+    <div class="label">AVERAGE COST</div>
+    <div class="value" id="average">$0.30</div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Market price</h3>
+  <div class="label">Enter the current VIRTUAL price in USD</div>
+  <input id="price" type="number" min="0" step="0.0001" placeholder="Example: 0.35">
+  <button onclick="updatePrice()">Update dashboard</button>
+  <div class="row"><span class="muted">Position cost basis</span><b id="basis">$24.00</b></div>
+  <div class="row"><span class="muted">Unrealized P/L</span><b id="unrealized">—</b></div>
+</div>
+
+<div class="card">
+  <h3>Bot safety settings</h3>
+  <div class="row"><span class="muted">Maximum automatic sale</span><b>20 tokens</b></div>
+  <div class="row"><span class="muted">Entire position sale</span><b>Approval required</b></div>
+  <div class="row"><span class="muted">New deposits</span><b>Disabled</b></div>
+  <div class="row"><span class="muted">Trading mode</span><b>Paper only</b></div>
+</div>
+
+<div class="card">
+  <h3>Trading activity</h3>
+  <div id="activity" class="muted">No trades yet. Your bot is not connected.</div>
+</div>
+
+<footer>PROFIT HUNTER · V1 · PAPER TRADING</footer>
+
+<script>
+let tokens=80;
+const averageCost=0.30;
+
+function updatePrice(){
+  const price=Number(document.getElementById("price").value);
+  if(!Number.isFinite(price)||price<=0){
+    alert("Enter a valid market price.");
+    return;
+  }
+  const value=tokens*price;
+  const basis=tokens*averageCost;
+  const pnl=value-basis;
+  document.getElementById("portfolio").textContent=
+    "$"+value.toFixed(2);
+  document.getElementById("basis").textContent=
+    "$"+basis.toFixed(2);
+  document.getElementById("unrealized").textContent=
+    (pnl>=0?"+$":"-$")+Math.abs(pnl).toFixed(2);
+  document.getElementById("unrealized").style.color=
+    pnl>=0?"#54d69a":"#ff7777";
+  document.getElementById("profit").textContent=
+    (pnl>=0?"Estimated gain: +$":"Estimated loss: -$")+
+    Math.abs(pnl).toFixed(2);
+  document.getElementById("activity").textContent=
+    "Dashboard updated at "+new Date().toLocaleTimeString()+
+    ". No trade was placed.";
+}
+</script>
+</body>
+</html>
